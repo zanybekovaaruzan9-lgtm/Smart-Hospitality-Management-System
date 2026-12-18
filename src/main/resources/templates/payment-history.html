@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History - SHMS</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #fbf4ec;
+            color: #382b2b;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #fffaf4;
+            border: 1px solid #e6d6c5;
+        }
+
+        h1 {
+            color: #783747;
+            text-align: center;
+            font-size: 34px;
+            font-weight: 500;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #c6a36b;
+            margin: 20px auto 35px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #783747;
+            color: white;
+            padding: 15px 10px;
+            font-weight: normal;
+        }
+
+        td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e6d6c5;
+            text-align: center;
+        }
+
+        tr:hover td {
+            background: #fbf4ec;
+        }
+
+        .paid {
+            color: #34734a;
+            font-weight: bold;
+        }
+
+        .refunded {
+            color: #a12d2d;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #76645e;
+        }
+
+        .error {
+            color: #a12d2d;
+            text-align: center;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 22px;
+            background: #783747;
+            color: white;
+            text-decoration: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-navigation {
+            background: #fffaf4;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            border-bottom: 1px solid #e5d6c7;
+        }
+
+        .admin-navigation a {
+            color: #783747;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .admin-navigation a:hover {
+            color: #c6a36b;
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+<nav style="
+    background: #783747;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Georgia, serif;
+">
+    <strong style="color: white; font-size: 20px;">
+        THE GRAND SHMS
+    </strong>
+
+    <div style="display: flex; gap: 25px;">
+        <a href="/admin"
+           style="color: white; text-decoration: none;">
+            Admin Dashboard
+        </a>
+
+        <a href="/"
+           style="color: white; text-decoration: none;">
+            Home
+        </a>
+    </div>
+</nav>
+
+<nav class="admin-navigation">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/bookings">Bookings</a>
+    <a href="/admin/housekeeping">Housekeeping</a>
+    <a href="/admin/loyalty">Loyalty</a>
+    <a href="/admin/payment-history">Payment History</a>
+    <a href="/admin/room-service-orders">Room Service Orders</a>
+</nav>
+
+<form th:action="@{/staff/logout}" method="post"
+      style="display: inline-block; margin: 10px 0;">
+
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <button type="submit"
+            style="
+                background: #783747;
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-family: Georgia, serif;
+            ">
+        Logout
+    </button>
+
+</form>
+
+<div class="container">
+
+    <h1>Payment History</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="error"
+       th:if="${errorMessage}"
+       th:text="${errorMessage}">
+    </p>
+
+    <div class="table-wrapper">
+
+        <table th:if="${payments != null and !payments.isEmpty()}">
+
+            <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Guest</th>
+                <th>Booking ID</th>
+                <th>Amount</th>
+                <th>Payment Date</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Loyalty Points</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="payment : ${payments}">
+
+                <td th:text="${payment.paymentId}">1</td>
+
+                <td th:text="${payment.guestName}">
+                    Guest Name
+                </td>
+
+                <td th:text="${payment.bookingId}">1</td>
+
+                <td th:text="'$' + ${#numbers.formatDecimal(payment.amount, 1, 2)}">
+                    $200.00
+                </td>
+
+                <td th:text="${#temporals.format(payment.paymentDate.toLocalDateTime(), 'dd.MM.yyyy HH:mm')}">
+                    29.11.2026
+                </td>
+
+                <td th:text="${payment.paymentMethod}">
+                    Card
+                </td>
+
+                <td>
+                    <span th:if="${payment.paymentStatus == 'Paid'}"
+                          class="paid">Paid</span>
+
+                    <span th:if="${payment.paymentStatus == 'Refunded'}"
+                          class="refunded">Refunded</span>
+                </td>
+
+                <td th:text="${payment.pointsAwarded ? 'Yes' : 'No'}">
+                    Yes
+                </td>
+
+            </tr>
+            </tbody>
+
+        </table>
+
+        <div class="empty"
+             th:if="${payments == null or payments.isEmpty()}">
+            No payment records found.
+        </div>
+
+    </div>
+
+    <a class="back" href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

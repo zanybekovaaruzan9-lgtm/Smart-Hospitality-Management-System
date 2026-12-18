@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Rooms | The Grand SHMS</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/rooms.css}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">G</span>
+        <span>
+            <strong>THE GRAND SHMS</strong>
+            <small>HOTEL & RESIDENCE</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/rooms}">Rooms</a>
+        <a th:href="@{/room-service}">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <a class="header-cta" th:href="@{/}">
+        Home <span>↗</span>
+    </a>
+
+</header>
+
+
+<main class="rooms-page">
+
+    <!-- Page Heading -->
+    <section class="rooms-heading">
+
+        <p class="eyebrow eyebrow-dark">
+            THE GRAND COLLECTION
+        </p>
+
+        <h1>Discover Our Rooms</h1>
+
+        <p>
+            Find the perfect room for your stay.
+            Comfort and elegance in every detail.
+        </p>
+
+    </section>
+
+
+    <section class="rooms-list">
+
+        <!-- Room Availability Search -->
+        <div class="availability-search">
+
+            <div class="availability-heading">
+
+                <p class="eyebrow eyebrow-dark">
+                    PLAN YOUR STAY
+                </p>
+
+                <h2>Find Your Perfect Room</h2>
+
+                <p>
+                    Select your dates to discover available rooms.
+                </p>
+
+            </div>
+
+            <form th:action="@{/rooms/availability}"
+                  method="get"
+                  class="availability-form">
+
+                <div class="date-field">
+
+                    <label for="checkIn">
+                        Check-in
+                    </label>
+
+                    <input type="date"
+                           id="checkIn"
+                           name="checkIn"
+                           th:value="${checkIn}"
+                           required>
+
+                </div>
+
+
+                <div class="date-field">
+
+                    <label for="checkOut">
+                        Check-out
+                    </label>
+
+                    <input type="date"
+                           id="checkOut"
+                           name="checkOut"
+                           th:value="${checkOut}"
+                           required>
+
+                </div>
+
+
+                <div class="date-field">
+
+                    <label for="roomType">Room type</label>
+
+                    <select id="roomType" name="roomType">
+                        <option value=""
+                                th:selected="${roomType == null or roomType == ''}">
+                            All room types
+                        </option>
+
+                        <option value="Standard"
+                                th:selected="${roomType == 'Standard'}">
+                            Classic Room
+                        </option>
+
+                        <option value="Deluxe"
+                                th:selected="${roomType == 'Deluxe'}">
+                            Deluxe Room
+                        </option>
+
+                        <option value="Suite"
+                                th:selected="${roomType == 'Suite'}">
+                            Grand Suite
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="availability-button">
+                    Search Rooms
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Error Message -->
+        <div class="rooms-error"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}">
+        </div>
+
+
+        <!-- Empty Database or No Available Rooms -->
+        <div class="empty-rooms"
+             th:if="${rooms != null and rooms.isEmpty()}">
+
+            <h2>No rooms available</h2>
+
+            <p th:if="${searchPerformed}">
+                No rooms are available for your selected dates.
+                Please try another period.
+            </p>
+
+            <p th:unless="${searchPerformed}">
+                Please check again later.
+            </p>
+
+        </div>
+
+
+        <!-- Room Cards -->
+        <div class="database-room-grid"
+             th:if="${rooms != null and !rooms.isEmpty()}">
+
+            <article class="database-room-card"
+                     th:each="room : ${rooms}">
+
+                <div class="database-room-image">
+
+                    <img
+                            th:if="${room.roomType == 'Standard'}"
+                            th:src="@{/images/standard-room.png}"
+                            alt="Classic Room">
+
+                    <img
+                            th:if="${room.roomType == 'Deluxe'}"
+                            th:src="@{/images/deluxe-room.png}"
+                            alt="Deluxe Room">
+
+                    <img
+                            th:if="${room.roomType == 'Suite'}"
+                            th:src="@{/images/suite-room.png}"
+                            alt="Grand Suite">
+
+                </div>
+
+
+                <div class="database-room-info">
+
+                    <p class="room-id"
+                       th:text="'ROOM № ' + ${room.roomNumber}">
+                    </p>
+
+
+                    <h2 th:text="${room.roomType == 'Standard' ? 'Classic Room' : (room.roomType == 'Suite' ? 'Grand Suite' : 'Deluxe Room')}">
+                        Room Type
+                    </h2>
+
+
+                    <p class="room-price">
+
+                        $<span th:text="${#numbers.formatDecimal(room.pricePerNight, 1, 2)}">
+                            50.00
+                        </span>
+
+                        <small>/ night</small>
+
+                    </p>
+
+
+                    <span class="database-room-status"
+                          th:classappend="${room.roomStatus == 'Clean'} ? ' available' : ' unavailable'"
+                          th:switch="${room.roomStatus}">
+
+                        <span th:case="'Clean'">
+                            Available
+                        </span>
+
+                        <span th:case="'Occupied'">
+                            Currently occupied
+                        </span>
+
+                        <span th:case="'Dirty'">
+                            Temporarily unavailable
+                        </span>
+
+                        <span th:case="'Maintenance'">
+                            Temporarily unavailable
+                        </span>
+
+                        <span th:case="*">
+                            Status unavailable
+                        </span>
+
+                    </span>
+
+
+                    <p class="room-description"
+                       th:if="${room.roomType == 'Standard'}">
+
+                        A cozy room with essential amenities,
+                        perfect for a comfortable stay.
+
+                    </p>
+
+
+                    <p class="room-description"
+                       th:if="${room.roomType == 'Deluxe'}">
+
+                        A spacious room with elegant interiors
+                        and additional comfort.
+
+                    </p>
+
+
+                    <p class="room-description"
+                       th:if="${room.roomType == 'Suite'}">
+
+                        A luxurious suite with a separate living
+                        area and premium amenities.
+
+                    </p>
+
+
+                    <a class="room-details-link"
+                       th:href="${searchPerformed} ?
+                       @{/rooms/details/{id}(id=${room.roomId}, checkIn=${checkIn}, checkOut=${checkOut})} :
+                       @{/rooms/details/{id}(id=${room.roomId})}">
+
+                        View Details →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Footer -->
+<footer class="site-footer">
+
+    <a class="brand footer-brand" th:href="@{/}">
+
+        <span class="brand-mark">G</span>
+
+        <span>
+            <strong>THE GRAND SHMS</strong>
+            <small>HOTEL & RESIDENCE</small>
+        </span>
+
+    </a>
+
+    <p>
+        Excellence in hospitality, with a personal touch.
+    </p>
+
+    <span class="copyright">
+        © 2026 THE GRAND SHMS HOTEL
+    </span>
+
+</footer>
+
+
+<!-- Date Validation -->
+<script>
+
+    const checkIn = document.getElementById("checkIn");
+    const checkOut = document.getElementById("checkOut");
+
+    const today = new Date().toISOString().split("T")[0];
+
+    checkIn.min = today;
+    checkOut.min = today;
+
+    checkIn.addEventListener("change", function () {
+
+        checkOut.min = checkIn.value;
+
+        if (checkOut.value && checkOut.value <= checkIn.value) {
+            checkOut.value = "";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

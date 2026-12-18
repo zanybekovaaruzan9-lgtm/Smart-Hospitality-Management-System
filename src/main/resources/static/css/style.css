@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root{--wine:#783747;--wine-dark:#552936;--rose:#c77d83;--blush:#efd9d2;--cream:#f8f1e8;--paper:#fffaf4;--gold:#c6a36b;--ink:#382b2b;--muted:#806e68}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;background:linear-gradient(180deg,#fffaf4 0%,#f4e6dc 100%);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.site-header{height:88px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-bottom:1px solid #e5d4c5;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;color:var(--wine)}
+.brand-mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 29px 'Playfair Display',serif}
+.brand strong{display:block;font-size:13px;letter-spacing:2.2px;line-height:1.4}
+.brand small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted)}
+.main-nav{display:flex;gap:34px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#65504c}
+.main-nav a:hover,.text-link:hover{color:var(--rose)}
+.header-cta{background:var(--wine);color:white;padding:12px 19px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.header-cta span{margin-left:12px;color:var(--gold)}
+.hero{min-height:680px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(90deg,rgba(48,23,32,.60),rgba(75,31,43,.34) 52%,rgba(48,23,32,.48)),linear-gradient(0deg,rgba(42,20,29,.38),transparent 45%),url('/images/grand-hotel-bg.png') center 54%/cover no-repeat;border-bottom:6px solid var(--gold)}
+.hero:before,.hero:after{content:"";position:absolute;inset:24px;border:1px solid rgba(232,203,157,.65);pointer-events:none}
+.hero:after{inset:31px;border-color:rgba(255,255,255,.18)}
+.hero-copy{position:relative;z-index:1;padding:66px 38px;max-width:850px;background:rgba(67,30,42,.27);border:1px solid rgba(239,217,190,.68);box-shadow:0 18px 70px rgba(35,16,25,.20);backdrop-filter:blur(2px)}
+.eyebrow{font-size:10px;letter-spacing:3px;font-weight:600;color:#f0d9bf}
+.eyebrow span{display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 12px}
+.hero h1,.welcome h2,.section-heading h2,.experience-panel h2,.booking-intro h2{font:500 clamp(45px,6vw,76px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-1.5px}
+.hero h1{margin:27px 0 20px;text-shadow:0 3px 22px rgba(25,10,16,.45)}
+.hero h1 em,.welcome h2 em,.section-heading h2 em,.experience-panel h2 em,.booking-intro h2 em{font-weight:500;color:#f0d5b4}
+.hero-description{font-size:14px;color:#fff4ed;line-height:1.9;margin-bottom:31px;text-shadow:0 2px 10px rgba(25,10,16,.5)}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:25px;padding:15px 22px;border:0;font:600 10px 'DM Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.button span{font-size:16px;color:var(--gold)}
+.button-light{background:var(--cream);color:var(--wine)}
+.button-light:hover{background:white;transform:translateY(-2px)}
+.hero-stamp{position:absolute;right:11%;bottom:76px;width:105px;height:105px;border:1px solid rgba(228,195,143,.8);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f0d5b4;transform:rotate(9deg)}
+.hero-stamp strong{font:italic 25px 'Playfair Display',serif;letter-spacing:2px}
+.hero-stamp span{font-size:7px;letter-spacing:2px}
+.hero-bottom{position:absolute;bottom:22px;left:7%;right:7%;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#ead1c3}
+.hero-ornament{position:absolute;color:rgba(255,232,199,.62);font-size:100px;text-shadow:0 3px 20px rgba(40,15,25,.3)}.ornament-left{left:10%;top:18%}
+.section-wrap{max-width:1160px;margin:auto;padding:105px 34px}
+.welcome{display:grid;grid-template-columns:80px 1fr 100px;align-items:center;gap:40px;position:relative}.welcome:after{content:'✦';position:absolute;right:5%;top:16%;font-size:110px;color:rgba(198,163,107,.10);pointer-events:none}
+.welcome-side{height:210px;display:flex;align-items:center;gap:18px}
+.vertical-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:2px;color:var(--rose)}
+.line{height:100%;width:1px;background:#ddc9b8}
+.eyebrow-dark{color:var(--rose)}
+.welcome h2,.section-heading h2,.booking-intro h2{font-size:clamp(38px,4.5vw,57px);color:var(--wine);margin:17px 0}
+.welcome h2 em,.section-heading h2 em,.booking-intro h2 em{color:var(--rose)}
+.body-copy{max-width:570px;color:var(--muted);font-size:14px;line-height:2;margin:22px 0}
+.text-link{display:inline-block;color:var(--wine);font-size:11px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:7px;margin-top:9px}
+.text-link span{margin-left:17px}
+.welcome-number{align-self:end;font:italic 22px 'Playfair Display',serif;color:var(--wine)}.welcome-number span{color:var(--gold);padding:0 5px}
+.rooms-section{background:var(--cream);border-top:1px solid #eadccf;border-bottom:1px solid #eadccf}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
+.section-heading h2{margin-bottom:0}
+.section-heading>p{font-size:12px;color:var(--muted);line-height:1.9;padding-bottom:8px}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.room-card{background:var(--paper);border:1px solid #e6d5c5;padding:10px;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 24px rgba(80,42,47,.045)}
+.room-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(80,42,47,.09)}
+.room-art{height:235px;position:relative;overflow:hidden;background:linear-gradient(0deg,rgba(67,30,42,.20),rgba(67,30,42,.08)),url('/images/grand-suite-room.png') center 52%/cover no-repeat}
+.room-deluxe .room-art{background-image:linear-gradient(0deg,rgba(67,30,42,.22),rgba(67,30,42,.08)),url('/images/grand-suite-room.png');background-position:center 43%}
+.room-suite .room-art{background-image:linear-gradient(0deg,rgba(67,30,42,.25),rgba(67,30,42,.08)),url('/images/grand-suite-room.png');background-position:70% center}
+.room-art:before{content:"";position:absolute;inset:13px;border:1px solid rgba(255,245,226,.55)}
+.room-number{position:absolute;z-index:2;top:19px;left:22px;color:#fff4e5;font:italic 18px 'Playfair Display',serif}
+.art-window{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:100px;height:125px;border:7px solid #f5e6d5;border-bottom-width:12px;border-radius:50% 50% 0 0;background:linear-gradient(#f5d6b7 0 50%,#9c6570 50%);box-shadow:0 0 0 2px rgba(92,48,54,.2)}
+.art-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#f5e6d5}
+.art-bed{position:absolute;bottom:0;left:16%;width:68%;height:68px;background:#f5e8d9;border-top:8px solid #c7a57f;box-shadow:0 -5px 0 rgba(80,42,47,.08)}
+.art-bed:before{content:"";position:absolute;left:12px;top:-28px;width:43%;height:23px;background:#fff8ef;border-radius:4px 4px 0 0}
+.art-bed:after{content:"";position:absolute;right:12px;top:-28px;width:43%;height:23px;background:#fff8ef;border-radius:4px 4px 0 0}
+.room-info{display:flex;justify-content:space-between;align-items:center;padding:18px 11px 13px}
+.room-info h3{font:600 20px 'Playfair Display',serif;color:var(--wine)}
+.room-info p{font-size:11px;color:var(--muted);margin-top:5px}
+.room-arrow{color:var(--rose);font-size:22px}
+.experience-section{display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:var(--wine-dark);color:white}
+.experience-panel{padding:90px max(8%,calc((100vw - 1160px)/2));padding-right:8%}
+.experience-panel h2{font-size:clamp(38px,4.2vw,55px);margin:22px 0}
+.experience-panel>p:not(.eyebrow){font-size:13px;color:#e0c9c2;max-width:390px;line-height:1.9}
+.feature-list{margin-top:35px;border-top:1px solid rgba(231,204,178,.3)}
+.feature-list>div{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:14px 0;border-bottom:1px solid rgba(231,204,178,.3)}
+.feature-list span{grid-row:span 2;color:var(--gold);font:italic 15px 'Playfair Display',serif}
+.feature-list strong{font:500 15px 'Playfair Display',serif}
+.feature-list small{font-size:10px;color:#d6bdb5}
+.experience-art{position:relative;overflow:hidden;min-height:570px;background:linear-gradient(0deg,rgba(57,25,38,.35),rgba(57,25,38,.08)),url('/images/grand-hotel-bg.png') center/cover no-repeat}
+.experience-art:before{content:"";position:absolute;inset:20px;border:1px solid rgba(255,245,226,.5)}
+.sun{position:absolute;width:200px;height:200px;border-radius:50%;background:#f0d6ac;top:70px;left:50%;transform:translateX(-50%);opacity:.9}
+.hotel-building{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:58%;height:68%;background:#f2d8b7;border:7px solid #f8e9d3;box-shadow:0 0 0 2px #b47b75}
+.building-roof{position:absolute;left:-12%;top:-44px;width:124%;height:45px;background:#8b4051;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.building-top{height:100px;background:#a85868;color:#fff1db;text-align:center;padding-top:16px;font-size:9px;letter-spacing:2px}
+.building-top b{font:italic 26px 'Playfair Display',serif;letter-spacing:3px}
+.building-windows{position:absolute;top:125px;left:12%;right:12%;height:100px;background:repeating-linear-gradient(90deg,#a65e6a 0 23px,#f8e9d3 23px 37px);border:6px solid #f8e9d3}
+.building-door{position:absolute;bottom:0;left:39%;width:22%;height:90px;background:#754052;border:5px solid #f8e9d3;border-bottom:0;border-radius:45% 45% 0 0}
+.art-caption{position:absolute;bottom:26px;right:34px;color:#fff4e5;font-size:8px;letter-spacing:3px}
+.booking-section{max-width:1160px;margin:auto;padding:105px 34px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.booking-intro h2{margin:18px 0}
+.booking-intro>p:last-child{max-width:390px;color:var(--muted);font-size:13px;line-height:1.9}
+.booking-form{background:var(--cream);padding:34px;border:1px solid #e4d1bf;box-shadow:12px 12px 0 #f0e4d8}
+.booking-form label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--wine);margin:0 0 7px}
+.booking-form input,.booking-form select{width:100%;height:44px;border:1px solid #dfcbbc;background:#fffaf5;padding:0 12px;margin-bottom:18px;font:12px 'DM Sans',sans-serif;color:var(--ink);border-radius:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.button-dark{background:var(--wine);color:white;width:100%;margin-top:3px}.button-dark:hover{background:var(--wine-dark)}
+.form-message{font-size:11px;margin-top:12px;min-height:18px}.form-message.success{color:#356b4a}.form-message.error{color:#a12f3f}
+.site-footer{background:#3f2630;color:#f5e8dc;padding:35px 7%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.footer-brand{color:#f5e8dc}.footer-brand .brand-mark{color:#e6c99e}
+.site-footer>p{font:italic 15px 'Playfair Display',serif;color:#d7c1b6}
+.copyright{font-size:8px;letter-spacing:1.5px;color:#c9aaa0}
+@media(max-width:850px){.site-header{padding:0 4%;height:auto;min-height:80px;flex-wrap:wrap;gap:14px;padding-top:15px;padding-bottom:15px}.main-nav{order:3;width:100%;justify-content:center;gap:20px;flex-wrap:wrap}.header-cta{font-size:9px}.hero{min-height:550px}.hero-stamp{right:8%;bottom:65px;width:82px;height:82px}.welcome{grid-template-columns:35px 1fr 45px;gap:20px}.room-grid{gap:12px}.room-art{height:190px}.experience-panel{padding:70px 8%}.experience-art{min-height:500px}.booking-section{gap:35px}.site-footer{flex-wrap:wrap}}
+@media(max-width:600px){.brand strong{font-size:11px}.brand-mark{width:37px;height:37px}.main-nav{font-size:10px;gap:13px}.header-cta{padding:10px 12px}.hero{min-height:540px}.hero:before{inset:13px}.hero:after{inset:20px}.hero-stamp{display:none}.hero-bottom{left:8%;right:8%}.hero h1{font-size:48px}.section-wrap{padding:70px 22px}.welcome{grid-template-columns:24px 1fr}.welcome-number{display:none}.welcome-side{height:180px}.section-heading{display:block}.section-heading>p{margin-top:15px}.room-grid{grid-template-columns:1fr;gap:20px}.room-art{height:230px}.experience-section{grid-template-columns:1fr}.experience-panel{padding:70px 26px}.experience-art{min-height:430px}.booking-section{grid-template-columns:1fr;padding:70px 22px;gap:35px}.booking-form{padding:24px 18px}.form-row{grid-template-columns:1fr;gap:0}.site-footer{padding:30px 22px;display:grid;justify-items:start}.site-footer>p{font-size:14px}}
+
+
+/* Reservations search form */
+.booking-form select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #dfcbbc;
+    background: #fffaf5;
+    padding: 0 12px;
+    margin-bottom: 18px;
+    font: 12px 'DM Sans', sans-serif;
+    color: var(--ink);
+    border-radius: 0;
+}
