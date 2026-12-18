@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Room | SHMS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #fbf4ec;
+            color: #382b2b;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 22px 8%;
+            background: #f8f1e8;
+            border-bottom: 1px solid #e5d6c5;
+        }
+
+        header a {
+            color: #783747;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 55px auto;
+        }
+
+        h1 {
+            color: #783747;
+            font-size: 38px;
+            font-weight: normal;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #796b60;
+            margin-bottom: 35px;
+        }
+
+        .booking-card {
+            background: #fffaf4;
+            padding: 35px;
+            border: 1px solid #e8d9c8;
+        }
+
+        .room-info {
+            padding: 18px;
+            margin-bottom: 25px;
+            background: #f4e9dd;
+            border-left: 4px solid #c6a36b;
+        }
+
+        .room-info p {
+            margin: 7px 0;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #783747;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .required-note {
+            color: #796b60;
+            font-size: 13px;
+            margin: 20px 0 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c7b5;
+            background: #fff;
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 1px solid #783747;
+        }
+
+        input[readonly] {
+            background: #f4e9dd;
+            color: #66584f;
+            cursor: default;
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            background: #783747;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5d2937;
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #f8e5e3;
+            color: #922f2f;
+        }
+
+        .guest-note {
+            color: #796b60;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .date-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .booking-card {
+                padding: 22px;
+            }
+        }
+
+        .booking-header {
+            padding: 22px 8%;
+            background: #f8f1e8;
+            border-bottom: 1px solid #e5d6c5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .booking-header > a {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .booking-header nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .booking-header nav a {
+            font-size: 15px;
+        }
+
+        .booking-header nav a:hover {
+            color: #c6a36b;
+        }
+        .support-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #783747;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .support-link:hover {
+            color: #c6a36b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="booking-header">
+    <a href="/">THE GRAND SHMS</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#rooms">Rooms</a>
+        <a href="/room-service">Room Service</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Room Reservation</h1>
+    <p class="subtitle">Complete the form to reserve your stay.</p>
+
+    <div class="booking-card">
+
+        <div class="room-info">
+            <p><strong>Room number:</strong>
+                <span th:text="${room.roomNumber}"></span>
+            </p>
+
+            <p><strong>Room type:</strong>
+                <span th:text="${room.roomType}"></span>
+            </p>
+
+            <p><strong>Price per night:</strong>
+                <span th:text="${room.pricePerNight}"></span>
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a th:href="${checkIn != null and checkOut != null} ?
+            @{/rooms/details/{id}(id=${room.roomId}, checkIn=${checkIn}, checkOut=${checkOut})} :
+            @{/rooms/details/{id}(id=${room.roomId})}"
+               style="color: #783747; text-decoration: none;">
+                ← Back to Room Details
+            </a>
+        </div>
+
+        <div class="error"
+             th:if="${errorMessage != null}"
+             th:text="${errorMessage}">
+        </div>
+
+        <form th:action="@{/booking/create}" method="post">
+
+            <input type="hidden"
+                   name="roomId"
+                   th:value="${room.roomId}">
+
+            <!-- Information for logged-in guests -->
+            <div th:if="${isGuest}">
+
+                <p class="guest-note">
+                    Your information has been automatically filled in
+                    from your personal account.
+                </p>
+
+                <label for="accountFullName">Full Name</label>
+                <input type="text"
+                       id="accountFullName"
+                       th:value="${guest.full_name}"
+                       readonly>
+
+                <label for="accountEmail">Email Address</label>
+                <input type="email"
+                       id="accountEmail"
+                       th:value="${guest.email}"
+                       readonly>
+
+                <label for="accountPhone">Phone Number</label>
+                <input type="tel"
+                       id="accountPhone"
+                       th:value="${guest.phone}"
+                       readonly>
+
+            </div>
+
+            <!-- Information for guests without an account -->
+            <div th:unless="${isGuest}">
+
+                <p class="required-note">
+                    <span class="required">*</span> Required fields
+                </p>
+
+                <label for="fullName">
+                    Full Name <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="fullName"
+                       name="fullName"
+                       th:value="${fullName}"
+                       required>
+
+                <label for="email">
+                    Email Address <span class="required">*</span>
+                </label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       th:value="${email}"
+                       required>
+
+                <label for="phone">
+                    Phone Number <span class="required">*</span>
+                </label>
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       th:value="${phone}"
+                       required>
+
+                <label for="password">Create Password (Optional)</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       minlength="8"
+                       autocomplete="new-password"
+                       placeholder="At least 8 characters">
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       minlength="8"
+                       autocomplete="new-password"
+                       placeholder="Repeat your password">
+
+                <p class="guest-note">
+                    Create an account to access your personal booking history
+                    and loyalty information. You can leave these fields empty
+                    to continue without an account.
+                </p>
+
+            </div>
+
+            <div class="date-row">
+
+                <div>
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date"
+                           id="checkIn"
+                           name="checkIn"
+                           th:value="${checkIn}"
+                           required>
+                </div>
+
+                <div>
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date"
+                           id="checkOut"
+                           name="checkOut"
+                           th:value="${checkOut}"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit">Confirm Reservation</button>
+
+        </form>
+
+        <a href="/contact" class="support-link">
+            Need Help? Contact Us
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

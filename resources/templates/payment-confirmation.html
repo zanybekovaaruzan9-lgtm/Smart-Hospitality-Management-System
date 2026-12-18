@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation - SHMS</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fbf4ec;
+            color: #382b2b;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 90px auto;
+            padding: 45px;
+            background: #fffaf4;
+            border: 1px solid #e6d6c5;
+            text-align: center;
+        }
+
+        h1 {
+            color: #783747;
+            font-size: 36px;
+            font-weight: 500;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #c6a36b;
+            margin: 25px auto;
+        }
+
+        p {
+            color: #76645e;
+            line-height: 1.8;
+        }
+
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f1e8;
+            border: 1px solid #e5d6c5;
+            color: #783747;
+            font-size: 18px;
+        }
+
+        .price-breakdown {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f1e8;
+            border: 1px solid #e5d6c5;
+            text-align: left;
+        }
+
+        .price-breakdown h3 {
+            margin-top: 0;
+            color: #783747;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .price-breakdown p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #76645e;
+        }
+
+        .price-breakdown p strong {
+            color: #783747;
+        }
+
+        .amount {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #d8c7b5;
+            color: #783747;
+            font-size: 22px;
+            margin-top: 15px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 25px;
+            background: #783747;
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                margin: 25px 15px;
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div style="color: #b18b62; letter-spacing: 3px;">
+        SHMS
+    </div>
+
+    <h1 th:if="${paymentStatus == 'Paid'}">
+        Payment Successful!
+    </h1>
+
+    <h1 th:if="${paymentStatus == 'Pending'}">
+        Payment Pending
+    </h1>
+
+    <h1 th:if="${paymentStatus == 'Failed'}">
+        Payment Failed
+    </h1>
+
+    <div class="gold-line"></div>
+
+    <p th:if="${paymentStatus == 'Paid'}">
+        Your payment has been processed successfully.
+    </p>
+
+    <p th:if="${paymentStatus == 'Pending'}">
+        Your booking is reserved. Please complete the payment
+        at the hotel reception.
+    </p>
+
+    <p th:if="${paymentStatus == 'Failed'}">
+        Your payment could not be processed.
+        Please check your card details and try again.
+    </p>
+
+    <p>
+        Booking Number:
+        <strong th:text="${bookingId}">1</strong>
+    </p>
+
+    <div class="status">
+        Payment Status:
+        <strong th:text="${paymentStatus}">Paid</strong>
+    </div>
+
+    <div class="price-breakdown">
+
+        <h3>Price Breakdown</h3>
+
+        <p>
+            <span>Price per night:</span>
+            <strong th:text="'$' + ${#numbers.formatDecimal(pricePerNight, 1, 2)}">
+                $100.00
+            </strong>
+        </p>
+
+        <p>
+            <span>Number of nights:</span>
+            <strong th:text="${nights}">2</strong>
+        </p>
+
+        <p>
+            <span>Room Accommodation:</span>
+            <strong th:text="'$' + ${#numbers.formatDecimal(bookingPrice, 1, 2)}">
+                $200.00
+            </strong>
+        </p>
+
+        <p>
+            <span>Room Service:</span>
+            <strong th:text="'$' + ${#numbers.formatDecimal(servicePrice, 1, 2)}">
+                $0.00
+            </strong>
+        </p>
+
+        <div class="amount">
+            <span>Total Amount:</span>
+            <strong th:text="'$' + ${#numbers.formatDecimal(totalPrice, 1, 2)}">
+                $200.00
+            </strong>
+        </div>
+
+    </div>
+
+    <p>
+        Payment Method:
+        <strong th:text="${paymentMethod}">Card</strong>
+    </p>
+
+    <p th:if="${paymentStatus == 'Paid'}">
+        Your loyalty points have been successfully updated!
+    </p>
+
+    <p th:if="${paymentStatus == 'Pending'}">
+        Loyalty points will be awarded after successful payment.
+    </p>
+
+    <p th:if="${paymentStatus == 'Failed'}">
+        No loyalty points have been awarded.
+    </p>
+
+    <div style="margin-top: 25px;">
+
+        <a href="/" style="margin: 8px;">
+            Back to Home
+        </a>
+
+        <a href="/rooms" style="margin: 8px;">
+            Explore Rooms
+        </a>
+
+        <a href="/admin" style="margin: 8px;">
+            Staff Administration
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

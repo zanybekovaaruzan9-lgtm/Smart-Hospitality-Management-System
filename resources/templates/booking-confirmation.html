@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - SHMS</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fbf4ec;
+            color: #382b2b;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 90px auto;
+            padding: 45px;
+            background: #fffaf4;
+            border: 1px solid #e6d6c5;
+            text-align: center;
+        }
+
+        h1 {
+            color: #783747;
+            font-size: 38px;
+            font-weight: 500;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #c6a36b;
+            margin: 25px auto;
+        }
+
+        p {
+            color: #76645e;
+            line-height: 1.8;
+        }
+
+        .booking-number {
+            color: #783747;
+            font-size: 22px;
+            margin: 25px 0;
+        }
+
+        .confirmation-code {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f1e8;
+            border: 1px solid #e5d6c5;
+        }
+
+        .confirmation-code p {
+            margin: 5px 0 12px;
+            color: #76645e;
+            font-size: 15px;
+        }
+
+        .confirmation-code strong {
+            display: block;
+            color: #783747;
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        .confirmation-note {
+            font-size: 14px;
+            color: #783747;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 25px;
+            background: #783747;
+            color: white;
+            text-decoration: none;
+        }
+        .confirmation-header {
+            padding: 22px 8%;
+            background: #f8f1e8;
+            border-bottom: 1px solid #e5d6c5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .confirmation-header .brand {
+            margin: 0;
+            padding: 0;
+            background: none;
+            color: #783747;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .confirmation-header nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .confirmation-header nav a {
+            margin: 0;
+            padding: 0;
+            background: none;
+            color: #783747;
+            font-size: 15px;
+        }
+
+        .confirmation-header nav a:hover {
+            color: #c6a36b;
+        }
+
+        .price-breakdown {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f1e8;
+            border: 1px solid #e5d6c5;
+            text-align: left;
+        }
+
+        .price-breakdown h3 {
+            margin-top: 0;
+            color: #783747;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .price-breakdown p {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            color: #76645e;
+        }
+
+        .price-breakdown p strong {
+            white-space: nowrap;
+        }
+
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #d8c7b5;
+            color: #783747;
+            font-size: 18px;
+        }
+
+        .price-note {
+            margin: 5px 0 15px;
+            font-size: 13px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .price-note p {
+            display: block;
+            margin: 0;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .loyalty-welcome {
+            margin: 25px 0;
+            padding: 18px 22px;
+            background: #f8f1e8;
+            border: 1px solid #c6a36b;
+            text-align: left;
+        }
+
+        .loyalty-welcome h3 {
+            margin: 0 0 8px;
+            color: #783747;
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .loyalty-welcome p {
+            margin: 0;
+            color: #76645e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .support-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 0;
+            background: none;
+            color: #783747;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .support-link:hover {
+            color: #c6a36b;
+        }
+    </style>
+</head>
+
+<body>
+<header class="confirmation-header">
+    <a href="/" class="brand">THE GRAND SHMS</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#rooms">Rooms</a>
+        <a th:href="@{/room-service(bookingId=${bookingId})}">
+            Room Service
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div style="color: #b18b62; letter-spacing: 3px;">
+        SHMS
+    </div>
+
+    <h1>Booking Confirmed!</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+        Your reservation has been successfully created.
+        Thank you for choosing our hotel!
+    </p>
+    <div class="loyalty-welcome"
+         th:if="${existingLoyaltyMember}">
+
+        <h3>Welcome Back to Our Loyalty Programme!</h3>
+
+        <p>
+            You are already a member of our Loyalty Programme.
+            Your existing membership level and loyalty points
+            have been preserved. Enjoy your benefits!
+        </p>
+
+    </div>
+
+    <div class="booking-number">
+        Booking № <strong th:text="${bookingId}">1</strong>
+    </div>
+
+    <div class="confirmation-code">
+
+        <p>Your Confirmation Code</p>
+
+        <strong th:text="${confirmationCode}">
+            SHMS-A7K92P3F10
+        </strong>
+
+        <p class="confirmation-note">
+            Please save this code. You will need it together
+            with your email address if you want to cancel your reservation.
+        </p>
+
+    </div>
+
+    <p>
+        Room:
+        <strong th:text="${room.roomNumber}">101</strong>
+    </p>
+
+    <p>
+        Check-in:
+        <strong th:text="${checkIn}">2026-12-01</strong>
+    </p>
+
+    <p>
+        Check-out:
+        <strong th:text="${checkOut}">2026-12-03</strong>
+    </p>
+
+    <div class="price-breakdown">
+
+        <h3>Price Breakdown</h3>
+
+        <p>
+            Price per night:
+            <strong th:text="'$' + ${#numbers.formatDecimal(pricePerNight, 1, 2)}">
+                $100.00
+            </strong>
+        </p>
+
+        <p>
+            Number of nights:
+            <strong th:text="${nights}">2</strong>
+        </p>
+
+        <p>
+            Base accommodation price:
+            <strong th:text="'$' + ${#numbers.formatDecimal(basePrice, 1, 2)}">
+                $500.00
+            </strong>
+        </p>
+
+        <div th:if="${seasonalNights > 0}">
+
+            <p>
+                Seasonal surcharge
+                (<span th:text="${seasonalNights}">3</span> seasonal nights):
+                <strong th:text="'+$' + ${#numbers.formatDecimal(seasonalSurcharge, 1, 2)}">
+                    +$60.00
+                </strong>
+            </p>
+
+            <div class="price-note">
+                <p>
+                    Your selected dates include a high-demand season.
+                    A 20% seasonal surcharge has been applied to the seasonal nights.
+                </p>
+            </div>
+
+        </div>
+
+        <div th:if="${discountAmount > 0}">
+
+            <p>
+                Loyalty discount
+                (<span th:text="${membershipLevel}">Silver</span>,
+                <span th:text="${#numbers.formatDecimal(discountRate * 100, 1, 0)}">5</span>%):
+                <strong th:text="'-$' + ${#numbers.formatDecimal(discountAmount, 1, 2)}">
+                    -$27.00
+                </strong>
+            </p>
+
+            <div class="price-note">
+                <p>
+                    Your loyalty membership discount has been applied
+                    to your accommodation price.
+                </p>
+            </div>
+
+        </div>
+
+        <div th:if="${discountAmount == 0}">
+
+            <div class="price-note">
+                You are enrolled in our loyalty programme as a
+                <strong th:text="${membershipLevel}">Basic</strong> member.
+                Continue collecting points to unlock future discounts.
+            </div>
+
+        </div>
+
+        <div class="price-total">
+            Final accommodation price:
+            <strong th:text="'$' + ${#numbers.formatDecimal(totalPrice, 1, 2)}">
+                $513.00
+            </strong>
+        </div>
+
+        <p class="price-note">
+            Additional Room Service orders are calculated separately.
+        </p>
+
+    </div>
+
+    <a th:href="@{/payment/{bookingId}(bookingId=${bookingId})}">
+        Proceed to Payment
+    </a>
+
+    <a href="/">Back to Home</a>
+    <a th:href="@{/room-service(bookingId=${bookingId})}">
+        Explore Room Service
+    </a>
+
+    <div>
+        <a href="/contact" class="support-link">
+            Need Help? Contact Us
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
